@@ -9,12 +9,12 @@ namespace RestaurantSystem
 {
     public class Restaurant
     {
-        private readonly List<IMenuItem> menu = new List<IMenuItem>();
-        private readonly List<Order> orders = new List<Order>();
+        private readonly List<IMenuItem> _menu = new List<IMenuItem>();
+        private readonly List<Order> _orders = new List<Order>();
 
         public void AddMenuItem(IMenuItem item)
         {
-            menu.Add(item);
+            _menu.Add(item);
         }
 
         public void ShowMenu()
@@ -22,7 +22,7 @@ namespace RestaurantSystem
             Console.WriteLine("--- МЕНЮ РЕСТОРАНУ ---");
             int i = 1;
 
-            foreach (var item in menu)
+            foreach (var item in _menu)
             {
                 Console.WriteLine($"{i}. {item.GetInfo()}");
                 i++;
@@ -33,7 +33,7 @@ namespace RestaurantSystem
         public Order CreateOrder(int id, int table)
         {
             var order = new Order(id, table);
-            orders.Add(order);
+            _orders.Add(order);
 
             Console.WriteLine($"Створено нове замовлення для столика №{table}");
             return order;
@@ -43,7 +43,7 @@ namespace RestaurantSystem
         {
             Console.WriteLine("--- УСІ ЗАМОВЛЕННЯ ---");
 
-            foreach (var o in orders)
+            foreach (var o in _orders)
             {
                 Console.WriteLine(
                     $"ID: {o.Id} | Стіл: {o.TableNumber} | Статус: {o.Status} | Сума: {o.GetTotal()} грн");

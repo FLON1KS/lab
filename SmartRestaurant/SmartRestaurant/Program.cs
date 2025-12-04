@@ -6,7 +6,7 @@ namespace RestaurantSystem
     {
         static void Main()
         {
-            var rest = new Restaurant();
+           Restaurant rest = new Restaurant();
 
             rest.AddMenuItem(new Dish("Борщ", 120, Dish.DishCategory.FirstCourse));
             rest.AddMenuItem(new Drink("Кава", 60, 200, false));
@@ -14,7 +14,7 @@ namespace RestaurantSystem
 
             rest.ShowMenu();
 
-            var order = rest.CreateOrder(101, 5);
+            Order order = rest.CreateOrder(101, 5);
 
             IOrderItem item1 = new Dish("Борщ", 120, Dish.DishCategory.FirstCourse);
             order.AddItem(item1);

@@ -12,9 +12,8 @@ namespace RestaurantSystem
         public int Id { get; }
         public int TableNumber { get; }
 
-        private readonly List<IOrderItem> items = new List<IOrderItem>();
-        public IReadOnlyList<IOrderItem> Items => items;
-
+        private readonly List<IOrderItem> _items = new List<IOrderItem>();
+      
         public OrderStatus Status { get; private set; } = OrderStatus.New;
 
         public enum OrderStatus
@@ -29,16 +28,19 @@ namespace RestaurantSystem
             Id = id;
             TableNumber = table;
         }
-       public void AddItem(IOrderItem item)
+        public void AddItem(IOrderItem item)
         {
-            items.Add(item);
+            _items.Add(item);
 
-            Console.WriteLine($"Додано позицію: {(item is MenuItem m ? m.Name : "Item")}");
+            if (item is MenuItem m)
+                Console.WriteLine($"Додано позицію: {m.Name}");
+            else
+                Console.WriteLine("Додано позицію: Item");
         }
 
         public decimal GetTotal()
         {
-            return items.Sum(i => i.Price);
+            return _items.Sum(i => i.Price);
         }
 
         public void ChangeStatus(OrderStatus newStatus)

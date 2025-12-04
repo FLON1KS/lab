@@ -19,9 +19,5 @@ namespace RestaurantSystem
 
         public abstract string GetInfo();
 
-        public override string ToString()
-        {
-            return GetInfo();
-        }
     }
 }
